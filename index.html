@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulator Investasi Rumah Sakit Berbasis Kompetensi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">PT. Akselerasi Medika Indonesia</div>
+      <h1>Simulator Investasi Rumah Sakit Berbasis Kompetensi</h1>
+      <p>Masukkan password untuk mengakses simulator.</p>
+      <form id="loginForm" class="login-form">
+        <label for="passwordInput">Password</label>
+        <div class="password-row">
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+          <button id="togglePassword" class="btn" type="button">Lihat</button>
+        </div>
+        <div id="loginError" class="login-error" aria-live="polite"></div>
+        <button class="btn primary login-button" type="submit">Masuk</button>
+      </form>
+      <div class="login-foot">© PT. Akselerasi Medika Indonesia</div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <div class="company-watermark" aria-hidden="true">PT. AKSELERASI MEDIKA INDONESIA</div>
+
+    <header>
+      <div class="wrap">
+        <div class="topline">
+          <div>
+            <div class="eyebrow">Program Rumah Sakit Berbasis Kompetensi</div>
+            <h1 class="title">Simulator Investasi Rumah Sakit Berbasis Kompetensi</h1>
+            <p class="subtitle">Tentukan target strata untuk 24 kompetensi. Sistem menggabungkan kebutuhan secara kumulatif, menghapus duplikasi alat lintas kompetensi, lalu menghitung estimasi investasi.</p>
+          </div>
+          <div class="header-actions">
+            <div class="status-pill">Database: 24 kompetensi • 647 alat unik</div>
+            <button class="logout-btn" onclick="logoutApp()">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="panel toolbar">
+        <button class="btn" onclick="setAll('Dasar')">Semua Dasar</button>
+        <button class="btn" onclick="setAll('Madya')">Semua Madya</button>
+        <button class="btn" onclick="demo()">Demo 12 Madya + 12 Dasar</button>
+        <div class="spacer"></div>
+        <button class="btn danger" onclick="resetAll()">Reset</button>
+      </div>
+
+      <div class="notice"><strong>Asumsi:</strong> perencanaan dimulai dari nol, setiap nama alat unik dihitung 1 unit. Jika alat sama muncul pada beberapa kompetensi, alat hanya dihitung sekali. Jika nama alat sama memiliki beberapa harga, sistem memakai harga tertinggi sebagai estimasi konservatif.</div>
+
+      <div class="grid">
+        <div class="panel kpi"><div class="label">Kompetensi Aktif</div><div class="value" id="activeCount">0</div><div class="small" id="coverage">Belum ada target</div></div>
+        <div class="panel kpi"><div class="label">Jenis Alat Unik</div><div class="value" id="equipmentCount">0</div><div class="small">Setelah deduplikasi lintas kompetensi</div></div>
+        <div class="panel kpi" style="grid-column:span 2"><div class="label">Estimasi Total Investasi</div><div class="value" id="investment">Rp0</div><div class="small">Jumlah harga alat unik yang diperlukan</div></div>
+      </div>
+
+      <section class="panel section">
+        <div class="section-head"><div><h2>Target 24 Kompetensi</h2><p>Pilih Tidak Kompeten, Dasar, Madya, Utama, atau Paripurna.</p></div></div>
+        <div id="competencyGrid" class="competency-grid"></div>
+      </section>
+
+      <div class="summary-row">
+        <section class="panel strata-box">
+          <div class="section-head" style="padding:0 0 14px;border-bottom:0"><div><h2>Komposisi Strata</h2><p>Distribusi target yang dipilih.</p></div></div>
+          <div id="strataBars" class="strata-bars"></div>
+        </section>
+        <section class="panel method">
+          <div class="section-head" style="padding:0 0 8px;border-bottom:0"><div><h2>Logika Perhitungan</h2></div></div>
+          <ul><li>Madya mencakup alat Dasar + tambahan Madya.</li><li>Utama mencakup Dasar + Madya + tambahan Utama.</li><li>Paripurna mencakup seluruh strata di bawahnya.</li><li>Alat yang sama antarkompetensi hanya dihitung 1 unit.</li></ul>
+        </section>
+      </div>
+
+      <section class="panel section">
+        <div class="section-head">
+          <div><h2>Rincian Kebutuhan Investasi</h2><p>Daftar alat setelah kebutuhan seluruh kompetensi digabung dan dideduplikasi.</p></div>
+          <div class="table-tools">
+            <input id="search" class="search" placeholder="Cari alat atau kompetensi...">
+            <span id="visibleCount" class="status-pill light-pill">0 alat</span>
+            <button class="btn" onclick="exportCSV()">Ekspor CSV</button>
+            <button class="btn primary" onclick="printReport()">Cetak / PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="results"><thead><tr><th>No</th><th>Nama Alat</th><th class="money">Jumlah</th><th class="money">Harga Satuan</th><th class="money">Total</th><th>Mendukung Kompetensi</th></tr></thead><tbody id="resultBody"></tbody></table></div>
+      </section>
+
+      <footer>
+        <strong>PT. Akselerasi Medika Indonesia</strong><br>
+        Simulator Investasi Rumah Sakit Berbasis Kompetensi • Data bersumber dari sheet “Kebutuhan Alat Kesehatan”
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
